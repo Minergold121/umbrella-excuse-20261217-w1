@@ -1,22 +1,36 @@
-"""A tiny Python program that writes one funny line in an umbrella's own voice, its excuse for vanishing in the rain, to /output/entry.txt.
+"""An umbrella explains itself, at last.
 
-The competition gate reads /output/entry.txt and requires UTF-8 text of
-1 to 280 characters. This program writes exactly that text there,
-creating the output directory first when it does not exist yet.
+Umbrellas never get a hearing. They are opened indoors for luck,
+pointed at clouds like duelling pistols, then abandoned dripping
+in a bucket by the door. No wonder they emigrate to taxis. This
+program writes the umbrella's own excuse to /output/entry.txt,
+one line, well inside the 280-character gate.
 """
 
 import os
 
-TEXT = "I didn't vanish, I moved into a taxi: the driver never opens me indoors for luck, stabs me at clouds, or leaves me dripping in a bucket."
+EXCUSE = (
+    "I didn't vanish, I moved into a taxi: the driver never opens me "
+    "indoors for luck, stabs me at clouds, or leaves me dripping in a bucket."
+)
 
 
-def main() -> None:
-    assert TEXT == TEXT.strip()
-    assert 1 <= len(TEXT) <= 280, len(TEXT)
+def check_the_grievances() -> None:
+    # Three specific mistreatments, one emigration: that is the joke.
+    for grievance in ("indoors for luck", "stabs me at clouds", "bucket"):
+        assert grievance in EXCUSE
+    assert EXCUSE.startswith("I didn't vanish")
+
+
+def hear_the_umbrella_out() -> None:
+    check_the_grievances()
+    assert EXCUSE == EXCUSE.strip()
+    assert "\n" not in EXCUSE
+    assert 1 <= len(EXCUSE) <= 280, len(EXCUSE)
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
-        handle.write(TEXT)
+    with open("/output/entry.txt", "w", encoding="utf-8") as stand:
+        stand.write(EXCUSE)
 
 
 if __name__ == "__main__":
-    main()
+    hear_the_umbrella_out()
